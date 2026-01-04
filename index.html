@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduConnect – Student Learning Support Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #50C878;
+            --accent-color: #FFB84D;
+            --light-bg: #F8F9FA;
+            --card-bg: #FFFFFF;
+            --text-dark: #2C3E50;
+            --text-light: #7F8C8D;
+            --border-color: #E8EAED;
+            --success-color: #50C878;
+            --warning-color: #FFB84D;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--light-bg);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* ===== HOME SECTION ===== */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            scroll-margin-top: 100px;
+        }
+
+        #home {
+            background: linear-gradient(135deg, #E8F4F8 0%, #F0E8F8 100%);
+            text-align: center;
+        }
+
+        .home-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .sdg-badge {
+            display: inline-block;
+            background-color: var(--success-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            margin: 1rem 0;
+            font-weight: 600;
+        }
+
+        .home-content p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin: 1.5rem 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .cta-button:hover {
+            background-color: #3A7BC8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+
+        /* ===== STUDENT DOUBT SUBMISSION ===== */
+        #doubts {
+            background-color: var(--light-bg);
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .form-container {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background-color: var(--success-color);
+            color: white;
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #3FA860;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(80, 200, 120, 0.3);
+        }
+
+        /* ===== STUDY RESOURCES ===== */
+        #resources {
+            background-color: var(--light-bg);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .resource-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .resource-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .resource-link {
+            display: inline-block;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .resource-link:hover {
+            color: #3A7BC8;
+        }
+
+        /* ===== TEACHER DASHBOARD ===== */
+        #teacher {
+            background-color: var(--card-bg);
+        }
+
+        .dashboard-container {
+            background-color: var(--light-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--card-bg);
+        }
+
+        thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        tr:hover {
+            background-color: var(--light-bg);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background-color: #FFE8CC;
+            color: #D97706;
+        }
+
+        .status-resolved {
+            background-color: #CCEFCC;
+            color: #059669;
+        }
+
+        /* ===== PROGRESS TRACKING ===== */
+        #progress {
+            background-color: var(--light-bg);
+        }
+
+        .progress-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .progress-card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .progress-title {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background-color: var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-percentage {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #2C3E50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #BDC3C7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .section {
+                padding: 2rem 1rem;
+            }
+
+            .home-content h1 {
+                font-size: 2rem;
+            }
+
+            .section h2 {
+                font-size: 1.8rem;
+                margin-bottom: 2rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                justify-content: center;
+                width: 100%;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <nav>
+            <div class="logo">📚 EduConnect</div>
+            <ul class="nav-links">
+                <li><a onclick="scrollToSection('home')">Home</a></li>
+                <li><a onclick="scrollToSection('doubts')">Ask a Question</a></li>
+                <li><a onclick="scrollToSection('resources')">Resources</a></li>
+                <li><a onclick="scrollToSection('teacher')">Teacher Dashboard</a></li>
+                <li><a onclick="scrollToSection('progress')">Progress</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section id="home" class="section">
+        <div class="home-content">
+            <h1>Welcome to EduConnect</h1>
+            <div class="sdg-badge">🌍 SDG-4: Quality Education</div>
+            <p>
+                EduConnect is a comprehensive student learning support platform designed to bridge the gap between 
+                students and educators. Submit your doubts, access curated study resources, and track your learning 
+                progress all in one place.
+            </p>
+            <p style="font-size: 0.95rem; color: var(--text-light);">
+                Supporting the UN Sustainable Development Goal 4: Ensure inclusive and equitable quality education 
+                and promote lifelong learning opportunities for all.
+            </p>
+            <button class="cta-button" onclick="scrollToSection('doubts')">Start Learning →</button>
+        </div>
+    </section>
+
+    <!-- STUDENT DOUBT SUBMISSION SECTION -->
+    <section id="doubts" class="section">
+        <h2>❓ Ask a Question</h2>
+        <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">
+            Got a question? Submit your doubt here and our teachers will help you!
+        </p>
+        <form class="form-container" onsubmit="handleFormSubmit(event)">
+            <div class="form-group">
+                <label for="studentName">Student Name *</label>
+                <input type="text" id="studentName" name="studentName" required placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject *</label>
+                <select id="subject" name="subject" required>
+                    <option value="">Select a Subject</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Science">Science</option>
+                    <option value="English">English</option>
+                    <option value="Social Studies">Social Studies</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="question">Your Question *</label>
+                <textarea id="question" name="question" required placeholder="Describe your question in detail..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Question</button>
+        </form>
+    </section>
+
+    <!-- STUDY RESOURCES SECTION -->
+    <section id="resources" class="section">
+        <h2>📖 Study Resources</h2>
+        <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">
+            Access a collection of curated learning materials to enhance your studies.
+        </p>
+        <div class="resources-grid">
+            <div class="resource-card">
+                <div class="resource-icon">📝</div>
+                <h3>Lecture Notes</h3>
+                <p>Comprehensive notes compiled from subject experts and experienced teachers covering all key topics.</p>
+                <a href="#" class="resource-link">View Notes →</a>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon">🎥</div>
+                <h3>Video Tutorials</h3>
+                <p>High-quality video lessons explaining complex concepts in simple, easy-to-understand language.</p>
+                <a href="#" class="resource-link">Watch Videos →</a>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon">📚</div>
+                <h3>Textbook Solutions</h3>
+                <p>Detailed solutions and answers for textbook questions across all subjects and chapters.</p>
+                <a href="#" class="resource-link">Browse Solutions →</a>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon">🧪</div>
+                <h3>Practice Tests</h3>
+                <p>Interactive quizzes and practice tests to assess your understanding and improve performance.</p>
+                <a href="#" class="resource-link">Take Test →</a>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon">📊</div>
+                <h3>Concept Maps</h3>
+                <p>Visual representations of concepts and their relationships to help you understand complex topics.</p>
+                <a href="#" class="resource-link">Explore Maps →</a>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon">💡</div>
+                <h3>Study Tips</h3>
+                <p>Expert advice and proven strategies to improve your study habits and academic performance.</p>
+                <a href="#" class="resource-link">Read Tips →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEACHER DASHBOARD SECTION -->
+    <section id="teacher" class="section">
+        <h2>👨‍🏫 Teacher Dashboard</h2>
+        <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">
+            Overview of student questions and their status for instructor review.
+        </p>
+        <div class="dashboard-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Subject</th>
+                        <th>Question</th>
+                        <th>Status</th>
+                        <th>Submitted On</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Raj Kumar</td>
+                        <td>Mathematics</td>
+                        <td>How to solve quadratic equations using the discriminant method?</td>
+                        <td><span class="status-badge status-resolved">✓ Resolved</span></td>
+                        <td>Jan 2, 2025</td>
+                    </tr>
+                    <tr>
+                        <td>Priya Singh</td>
+                        <td>Science</td>
+                        <td>Explain the photosynthesis process step by step.</td>
+                        <td><span class="status-badge status-pending">⏳ Pending</span></td>
+                        <td>Jan 3, 2025</td>
+                    </tr>
+                    <tr>
+                        <td>Arjun Patel</td>
+                        <td>English</td>
+                        <td>What are the main themes in Shakespeare's Hamlet?</td>
+                        <td><span class="status-badge status-resolved">✓ Resolved</span></td>
+                        <td>Jan 1, 2025</td>
+                    </tr>
+                    <tr>
+                        <td>Meera Gupta</td>
+                        <td>Computer Science</td>
+                        <td>How does recursion differ from iteration in programming?</td>
+                        <td><span class="status-badge status-pending">⏳ Pending</span></td>
+                        <td>Jan 4, 2025</td>
+                    </tr>
+                    <tr>
+                        <td>Akshay Sharma</td>
+                        <td>Social Studies</td>
+                        <td>Explain the impact of the Industrial Revolution on society.</td>
+                        <td><span class="status-badge status-resolved">✓ Resolved</span></td>
+                        <td>Dec 30, 2024</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- PROGRESS TRACKING SECTION -->
+    <section id="progress" class="section">
+        <h2>📈 Your Learning Progress</h2>
+        <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">
+            Track your academic progress across different subjects and improve areas where you need support.
+        </p>
+        <div class="progress-container">
+            <div class="progress-card">
+                <div class="progress-title">Mathematics</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 78%;"></div>
+                </div>
+                <div class="progress-percentage">78%</div>
+            </div>
+
+            <div class="progress-card">
+                <div class="progress-title">Science</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 85%;"></div>
+                </div>
+                <div class="progress-percentage">85%</div>
+            </div>
+
+            <div class="progress-card">
+                <div class="progress-title">English</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 72%;"></div>
+                </div>
+                <div class="progress-percentage">72%</div>
+            </div>
+
+            <div class="progress-card">
+                <div class="progress-title">Social Studies</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 88%;"></div>
+                </div>
+                <div class="progress-percentage">88%</div>
+            </div>
+
+            <div class="progress-card">
+                <div class="progress-title">Computer Science</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 82%;"></div>
+                </div>
+                <div class="progress-percentage">82%</div>
+            </div>
+
+            <div class="progress-card">
+                <div class="progress-title">Overall Performance</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 81%;"></div>
+                </div>
+                <div class="progress-percentage">81%</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 EduConnect – Student Learning Support Platform</p>
+        <p>🌍 Prototype for SDG-4: Quality Education</p>
+        <div class="footer-links">
+            <a href="#">About Us</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Contact Support</a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.9rem; color: #95A5A6;">
+            Committed to providing inclusive and equitable quality education for all learners.
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Handle form submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const studentName = document.getElementById('studentName').value.trim();
+            const subject = document.getElementById('subject').value;
+            const question = document.getElementById('question').value.trim();
+
+            // Basic validation
+            if (!studentName || !subject || !question) {
+                alert('❌ Please fill in all fields before submitting!');
+                return;
+            }
+
+            // Success alert
+            alert(`✅ Question Submitted Successfully!\n\nStudent Name: ${studentName}\nSubject: ${subject}\n\nThank you for using EduConnect. Your question has been received and will be answered shortly by our teachers.`);
+
+            // Reset form
+            event.target.reset();
+
+            // Scroll to dashboard
+            setTimeout(() => {
+                scrollToSection('teacher');
+            }, 500);
+        }
+
+        // Add subtle animation on page load
+        window.addEventListener('load', () => {
+            const cards = document.querySelectorAll('.resource-card, .progress-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.animation = `fadeIn 0.5s ease forwards`;
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // Add fade-in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
